@@ -54,24 +54,35 @@ class Soldier:
         """Return whether the soldier is alive."""
         return self.health > 0
 
+    
     def move(self, target, battlefield):
-        """Move one step toward a target position."""
+        """Move up to three steps toward a target position."""
 
         if not self.is_alive():
             return False
 
-        next_position = find_best_move(
-            self.position, target, battlefield
-        )
+        moved = False
 
-        if next_position is None:
-            return False
+        for step in range(3):
 
-        if next_position == self.position:
-            return False
+            next_position = find_best_move(
+                self.position, target, battlefield
+            )
 
-        self.position = next_position
-        return True
+            if next_position is None:
+                break
+
+            if next_position == self.position:
+                break
+
+            self.position = next_position
+            moved = True
+
+            if self.position == target:
+                break
+
+        return moved
+
 
     def attack(self, enemy):
         """Attack an enemy if it is within range."""
