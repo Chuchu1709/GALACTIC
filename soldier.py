@@ -1,25 +1,37 @@
 
-from movement import find_best_move
+
+"""Represent player-controlled soldiers in Last Stand.
+
+Primary author: Chukwuma Maduwuba
+"""
 
 
 class Soldier:
-    """Represent a player-controlled soldier in Last Stand.
-
-    Primary author: Chukwuma Maduwuba
+    """Represent a soldier controlled by the player.
 
     Attributes:
-        name: Name of the soldier.
-        soldier_type: Assault, Sniper, or Medic.
-        position: Current position on the battlefield.
-        health: Current health.
-        max_health: Maximum health.
-        damage: Damage dealt per attack.
-        attack_range: Maximum attack distance.
-        ammo: Remaining ammunition.
-        symbol: Character displayed on the battlefield.
+        name (str): Name of the soldier.
+        soldier_type (str): Assault, Sniper, or Medic.
+        position (tuple): Current row and column.
+        health (int): Current health.
+        max_health (int): Maximum health.
+        damage (int): Damage dealt per attack.
+        attack_range (int): Maximum attack distance.
+        ammo (int): Remaining ammunition.
+        symbol (str): Character displayed on the battlefield.
     """
 
     def __init__(self, name, soldier_type, position):
+        """Initialize a soldier with type-specific attributes.
+
+        Args:
+            name (str): Name of the soldier.
+            soldier_type (str): Type of soldier.
+            position (tuple): Starting row and column.
+
+        Raises:
+            ValueError: If the soldier type is invalid.
+        """
         self.name = name
         self.soldier_type = soldier_type
         self.position = position
@@ -51,47 +63,71 @@ class Soldier:
         self.max_health = self.health
 
     def is_alive(self):
-        """Return whether the soldier is alive."""
+        """Determine whether the soldier is alive.
+
+        Returns:
+            bool: True if health is greater than zero.
+        """
         return self.health > 0
 
-    
-    def move(self, target, battlefield):
-        """Move up to three steps toward a target position."""
+    def move(self, direction, battlefield):
+        """Move the soldier one square in a chosen direction.
 
+        Args:
+            direction (str): W, A, S, or D.
+            battlefield (list): A 2D grid containing open
+                and blocked positions.
+
+        Returns:
+            bool: True if movement succeeds, otherwise False.
+        """
         if not self.is_alive():
             return False
 
-        moved = False
+        directions = {
+            "w": (-1, 0),
+            "a": (0, -1),
+            "s": (1, 0),
+            "d": (0, 1)
+        }
 
-        for step in range(3):
+        direction = direction.strip().lower()
 
-            next_position = find_best_move(
-                self.position, target, battlefield
-            )
+        if direction not in directions:
+            return False
 
-            if next_position is None:
-                break
+        dr, dc = directions[direction]
 
-            if next_position == self.position:
-                break
+        row = self.position[0] + dr
+        col = self.position[1] + dc
 
-            self.position = next_position
-            moved = True
+        if not (0 <= row < len(battlefield)):
+            return False
 
-            if self.position == target:
-                break
+        if not (0 <= col < len(battlefield[row])):
+            return False
 
-        return moved
+        if battlefield[row][col] == 1:
+            return False
 
+        self.position = (row, col)
+
+        return True
 
     def attack(self, enemy):
-        """Attack an enemy if it is within range."""
+        """Attack an enemy within the soldier's attack range.
 
+        Args:
+            enemy (Enemy): The enemy being attacked.
+
+        Returns:
+            str: A message describing the attack result.
+        """
         if not self.is_alive():
-            return "This soldier cannot attack."
+            return "This soldier has been defeated."
 
         if enemy.health <= 0:
-            return "This enemy is already defeated."
+            return "This enemy has already been defeated."
 
         if self.ammo <= 0:
             return "Not enough ammunition."
@@ -110,22 +146,31 @@ class Soldier:
         if enemy.health == 0:
             return f"{self.name} defeated the enemy!"
 
-        return f"{self.name} dealt {self.damage} damage."
+        return (
+            f"{self.name} dealt {self.damage} damage. "
+            f"Enemy HP: {enemy.health}"
+        )
 
     def heal(self, teammate):
-        """Restore health to a nearby teammate."""
+        """Heal an injured teammate using the Medic.
+
+        Args:
+            teammate (Soldier): The soldier receiving healing.
+
+        Returns:
+            str: A message describing the healing result.
+        """
+        if not self.is_alive():
+            return "This soldier has been defeated."
 
         if self.soldier_type != "Medic":
-            return "Only medics can heal."
-
-        if not self.is_alive():
-            return "This medic cannot heal."
+            return "Only the Medic can heal."
 
         if teammate is self:
-            return "Select another soldier."
+            return "The Medic cannot heal itself."
 
         if not teammate.is_alive():
-            return "Cannot heal a defeated soldier."
+            return "Defeated soldiers cannot be healed."
 
         distance = (
             abs(self.position[0] - teammate.position[0])
@@ -141,15 +186,20 @@ class Soldier:
         old_health = teammate.health
 
         teammate.health = min(
-            teammate.max_health, teammate.health + 25
+            teammate.max_health,
+            teammate.health + 25
         )
 
-        restored = teammate.health - old_health
+        healed = teammate.health - old_health
 
-        return f"{teammate.name} recovered {restored} health."
+        return f"{self.name} healed {teammate.name} for {healed} HP."
 
     def __str__(self):
-        """Return the soldier's current status."""
+        """Return a readable description of the soldier.
+
+        Returns:
+            str: Name, type, health, ammunition, and position.
+        """
         return (
             f"{self.name} ({self.soldier_type}) | "
             f"HP: {self.health}/{self.max_health} | "

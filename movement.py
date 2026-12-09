@@ -1,43 +1,54 @@
 
-from collections import deque
+"""Provide BFS pathfinding for the Last Stand game.
+
+Primary author: Chukwuma Maduwuba
+"""
 
 
 def find_best_move(start, target, battlefield):
-    """
-    Find the next position on the shortest path to a target.
+    """Find the next position on the shortest path to a target.
 
-    Primary author: Chukwuma Maduwuba
+    Uses breadth-first search to navigate around obstacles.
 
-    Parameters:
-        start: Tuple containing the soldier's position.
-        target: Tuple containing the destination.
-        battlefield: 2D list where 0 is open and 1 is blocked.
+    Args:
+        start (tuple): Current row and column.
+        target (tuple): Destination row and column.
+        battlefield (list): A 2D list where 0 represents
+            an open square and 1 represents a blocked square.
 
     Returns:
-        The next position toward the target, or None
-        if no valid path exists.
+        tuple or None: The next position toward the target,
+            or None if no valid path exists.
     """
+    if not battlefield or not battlefield[0]:
+        return None
+
     rows = len(battlefield)
     cols = len(battlefield[0])
 
-    # Check that start and target are valid.
     for row, col in (start, target):
         if not (0 <= row < rows and 0 <= col < cols):
             return None
+
         if battlefield[row][col] == 1:
             return None
 
     if start == target:
         return start
 
-    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    directions = [
+        (-1, 0),
+        (1, 0),
+        (0, -1),
+        (0, 1)
+    ]
 
-    queue = deque([start])
+    queue = [start]
     visited = {start}
     previous = {}
 
     while queue:
-        current = queue.popleft()
+        current = queue.pop(0)
 
         if current == target:
             break
@@ -45,9 +56,11 @@ def find_best_move(start, target, battlefield):
         for dr, dc in directions:
             new_row = current[0] + dr
             new_col = current[1] + dc
+
             next_position = (new_row, new_col)
 
-            if not (0 <= new_row < rows and 0 <= new_col < cols):
+            if not (0 <= new_row < rows
+                    and 0 <= new_col < cols):
                 continue
 
             if battlefield[new_row][new_col] == 1:
@@ -63,7 +76,6 @@ def find_best_move(start, target, battlefield):
     if target not in visited:
         return None
 
-    # Trace the shortest path back to the first move.
     position = target
 
     while previous[position] != start:
@@ -81,13 +93,18 @@ if __name__ == "__main__":
         [0, 0, 0, 0, 0]
     ]
 
-    soldier = (2, 0)
-    destination = (2, 4)
+    start = (2, 0)
+    target = (2, 4)
 
-    first_move = find_best_move(soldier, destination, battlefield)
-    second_move = find_best_move(first_move, destination, battlefield)
-    
+    first_move = find_best_move(
+        start, target, battlefield
+    )
 
-    print(f"1st move: {first_move}")
-    print(f"2nd move: {second_move}")
-    
+    print(f"First move: {first_move}")
+
+    if first_move is not None:
+        second_move = find_best_move(
+            first_move, target, battlefield
+        )
+
+        print(f"Second move: {second_move}")
