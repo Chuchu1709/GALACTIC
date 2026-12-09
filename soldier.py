@@ -195,14 +195,16 @@ class Soldier:
         return f"{self.name} healed {teammate.name} for {healed} HP."
 
     def __str__(self):
-        """Return a readable description of the soldier.
+     """Return a readable summary of the soldier's current status.
 
-        Returns:
-            str: Name, type, health, ammunition, and position.
-        """
-        return (
-            f"{self.name} ({self.soldier_type}) | "
-            f"HP: {self.health}/{self.max_health} | "
-            f"Ammo: {self.ammo} | "
-            f"Position: {self.position}"
-        )
+    Returns:
+        str: The soldier's name, health, ammunition, damage,
+            attack range, and position.
+    """
+     return (
+        f"{self.name} | HP: {self.health}/{self.max_health} "
+        f"| Ammo: {self.ammo} "
+        f"| DMG: {self.damage} "
+        f"| Range: {self.attack_range} "
+        f"| Position: {self.position}"
+    )
