@@ -43,131 +43,138 @@ def select_unit(units, prompt):
 
 
 def manual_movement(soldier, soldiers, enemies, battlefield):
-    """Allow a soldier to move up to three squares manually.
+    """Manage movement and combat during a soldier's turn.
+
+    Allow the selected soldier to move up to three spaces,
+    attack an enemy, heal a teammate, or end the turn.
 
     Args:
         soldier (Soldier): The selected soldier.
-        soldiers (list): All player-controlled soldiers.
-        enemies (list): All enemy units.
-        battlefield (Battlefield): The current battlefield.
+        soldiers (list): The player's soldiers.
+        enemies (list): The current enemies.
+        battlefield (Battlefield): The game battlefield.
 
     Returns:
-        bool: True if the soldier moved at least once,
-            otherwise False.
+        bool: True when the soldier's turn is complete.
     """
     moves_remaining = 3
-    moved = False
 
-    print("\n--- MOVEMENT CONTROLS ---")
-    print("W - Up")
-    print("A - Left")
-    print("S - Down")
-    print("D - Right")
-    print("X - Finish moving")
-
-    while moves_remaining > 0:
+    while True:
         battlefield.display(soldiers, enemies)
 
         print(f"\nSelected soldier: {soldier.name}")
-        print(f"Current position: {soldier.position}")
+        print(f"Position: {soldier.position}")
         print(f"Moves remaining: {moves_remaining}")
+        print(f"Attack range: {soldier.attack_range}")
+        print(f"Damage: {soldier.damage}")
+        print(f"Ammo: {soldier.ammo}")
 
-        direction = input(
-            "Enter direction: "
-        ).strip().lower()
+        print("\nCONTROLS")
+        print("W - Move up")
+        print("A - Move left")
+        print("S - Move down")
+        print("D - Move right")
+        print("F - Attack enemy")
 
-        if direction == "x":
-            break
+        if soldier.soldier_type == "Medic":
+            print("H - Heal teammate")
 
-        grid = battlefield.movement_grid(
-            soldiers, enemies, soldier
-        )
+        print("X - End turn")
 
-        if soldier.move(direction, grid):
-            moves_remaining -= 1
-            moved = True
+        action = input("\nEnter action: ").strip().lower()
 
-            print(f"Moved to {soldier.position}")
+        if action in ("w", "a", "s", "d"):
+            if moves_remaining == 0:
+                print("You have no movements remaining.")
+                continue
+
+            grid = battlefield.movement_grid(
+                soldiers, enemies, soldier
+            )
+
+            if soldier.move(action, grid):
+                moves_remaining -= 1
+                print(f"Moved to {soldier.position}")
+            else:
+                print("Invalid direction or blocked position.")
+
+        elif action == "f":
+            living_enemies = [
+                enemy for enemy in enemies
+                if enemy.is_alive()
+            ]
+
+            if not living_enemies:
+                print("There are no enemies left.")
+                return True
+
+            target = select_unit(
+                living_enemies, "Select an enemy to attack: "
+            )
+
+            previous_ammo = soldier.ammo
+
+            print(soldier.attack(target))
+
+            if soldier.ammo < previous_ammo:
+                return True
+
+        elif action == "h":
+            if soldier.soldier_type != "Medic":
+                print("Only the Medic can heal teammates.")
+                continue
+
+            teammates = [
+                teammate for teammate in soldiers
+                if teammate.is_alive() and teammate is not soldier
+            ]
+
+            if not teammates:
+                print("There are no teammates available to heal.")
+                continue
+
+            target = select_unit(
+                teammates, "Select a teammate to heal: "
+            )
+
+            previous_health = target.health
+
+            print(soldier.heal(target))
+
+            if target.health > previous_health:
+                return True
+
+        elif action == "x":
+            print("Turn completed.")
+            return True
 
         else:
-            print("Invalid direction or blocked position.")
-
-    if moved:
-        battlefield.display(soldiers, enemies)
-        print("Movement completed.")
-
-    return moved
+            print("Invalid action. Please try again.")
 
 
 def player_turn(soldiers, enemies, battlefield):
-    """Manage the player's actions during a turn.
+    """Allow the player to select and control a living soldier.
 
     Args:
-        soldiers (list): Player-controlled soldiers.
-        enemies (list): Enemy units.
-        battlefield (Battlefield): The current battlefield.
+        soldiers (list): The player's soldiers.
+        enemies (list): The current enemies.
+        battlefield (Battlefield): The game battlefield.
     """
-    print("\n--- PLAYER TURN ---")
+    living_soldiers = [
+        soldier for soldier in soldiers
+        if soldier.is_alive()
+    ]
 
-    soldier = select_unit(
-        soldiers, "Select a soldier: "
-    )
-
-    if soldier is None:
+    if not living_soldiers:
         return
 
-    while True:
-        print(f"\nSelected: {soldier.name}")
+    soldier = select_unit(
+        living_soldiers, "Select a soldier: "
+    )
 
-        print("1. Move")
-        print("2. Attack")
-        print("3. Heal")
-        print("4. Skip turn")
-
-        action = input("Choose an action: ")
-
-        if action == "1":
-            if manual_movement(
-                soldier, soldiers, enemies, battlefield
-            ):
-                return
-
-        elif action == "2":
-            enemy = select_unit(
-                enemies, "Select an enemy: "
-            )
-
-            if enemy is not None:
-                old_ammo = soldier.ammo
-
-                print(soldier.attack(enemy))
-
-                if soldier.ammo < old_ammo:
-                    return
-
-        elif action == "3":
-            if soldier.soldier_type != "Medic":
-                print("Only the Medic can heal.")
-                continue
-
-            teammate = select_unit(
-                soldiers, "Select a teammate: "
-            )
-
-            if teammate is not None:
-                old_health = teammate.health
-
-                print(soldier.heal(teammate))
-
-                if teammate.health > old_health:
-                    return
-
-        elif action == "4":
-            print("Turn skipped.")
-            return
-
-        else:
-            print("Invalid action.")
+    manual_movement(
+        soldier, soldiers, enemies, battlefield
+    )
 
 
 def display_status(soldiers, enemies, wave_number):
