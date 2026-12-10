@@ -115,38 +115,47 @@ BFS was selected because all movements on the battlefield have equal cost, allow
 
 ## Individual Contributions
 
-The following table identifies the primary author of each major function or method.
+The following attribution table identifies the primary author of each individual function and method in the project.
 
 | File | Function or Method | Primary Author |
 |---|---|---|
-| movement.py | find_best_move() | Chukwuma Maduwuba |
-| soldier.py | Soldier.__init__() | Chukwuma Maduwuba |
-| soldier.py | Soldier.is_alive() | Chukwuma Maduwuba |
-| soldier.py | Soldier.move() | Chukwuma Maduwuba |
-| soldier.py | Soldier.attack() | Chukwuma Maduwuba |
-| soldier.py | Soldier.heal() | Chukwuma Maduwuba |
-| soldier.py | Soldier.__str__() | Chukwuma Maduwuba |
-| battlefield.py | Battlefield.__init__() | Chukwuma Maduwuba |
-| battlefield.py | Battlefield.is_valid_position() | Chukwuma Maduwuba |
-| battlefield.py | Battlefield.is_open() | Chukwuma Maduwuba |
-| battlefield.py | Battlefield.movement_grid() | Chukwuma Maduwuba |
-| battlefield.py | Battlefield.display() | Chukwuma Maduwuba |
-| main.py | select_unit() | Chukwuma Maduwuba |
-| main.py | manual_movement() | Chukwuma Maduwuba |
-| main.py | player_turn() | Chukwuma Maduwuba |
-| main.py | display_status() | Chukwuma Maduwuba |
-| main.py | replenish_ammo() | Chukwuma Maduwuba |
-| main.py | main() | Chukwuma Maduwuba |
-| test_game.py | Automated test functions | Chukwuma Maduwuba |
-| enemy.py | Enemy.__init__() | Linfeng Jiang |
-| enemy.py | Enemy.is_alive() | Linfeng Jiang |
-| enemy.py | Enemy.distance() | Linfeng Jiang |
-| enemy.py | Enemy.select_target() | Linfeng Jiang |
-| enemy.py | Enemy.attack() | Linfeng Jiang |
-| enemy.py | Enemy.move() | Linfeng Jiang |
-| enemy.py | Enemy.__str__() | Linfeng Jiang |
-| enemy.py | enemy_turn() | Linfeng Jiang |
-| waves.py | spawn_wave() | Linfeng Jiang |
+| battlefield.py | `Battlefield.__init__()` | Chukwuma Maduwuba |
+| battlefield.py | `Battlefield.is_valid_position()` | Chukwuma Maduwuba |
+| battlefield.py | `Battlefield.is_open()` | Chukwuma Maduwuba |
+| battlefield.py | `Battlefield.movement_grid()` | Chukwuma Maduwuba |
+| battlefield.py | `Battlefield.display()` | Chukwuma Maduwuba |
+| enemy.py | `Enemy.__init__()` | Linfeng Jiang |
+| enemy.py | `Enemy.is_alive()` | Linfeng Jiang |
+| enemy.py | `Enemy.distance()` | Linfeng Jiang |
+| enemy.py | `Enemy.select_target()` | Linfeng Jiang |
+| enemy.py | `Enemy.attack()` | Linfeng Jiang |
+| enemy.py | `Enemy.move()` | Linfeng Jiang |
+| enemy.py | `Enemy.__str__()` | Linfeng Jiang |
+| enemy.py | `enemy_turn()` | Linfeng Jiang |
+| main.py | `select_unit()` | Chukwuma Maduwuba |
+| main.py | `manual_movement()` | Chukwuma Maduwuba |
+| main.py | `player_turn()` | Chukwuma Maduwuba |
+| main.py | `display_status()` | Chukwuma Maduwuba |
+| main.py | `replenish_ammo()` | Chukwuma Maduwuba |
+| main.py | `main()` | Chukwuma Maduwuba |
+| movement.py | `find_best_move()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.__init__()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.is_alive()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.move()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.attack()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.heal()` | Chukwuma Maduwuba |
+| soldier.py | `Soldier.__str__()` | Chukwuma Maduwuba |
+| test_game.py | `test_movement()` | Chukwuma Maduwuba |
+| test_game.py | `test_obstacle()` | Chukwuma Maduwuba |
+| test_game.py | `test_boundary()` | Chukwuma Maduwuba |
+| test_game.py | `test_occupied_position()` | Chukwuma Maduwuba |
+| test_game.py | `test_attack()` | Chukwuma Maduwuba |
+| test_game.py | `test_attack_range()` | Chukwuma Maduwuba |
+| test_game.py | `test_healing()` | Chukwuma Maduwuba |
+| test_game.py | `test_healing_limit()` | Chukwuma Maduwuba |
+| test_game.py | `test_pathfinding()` | Chukwuma Maduwuba |
+| test_game.py | `test_blocked_path()` | Chukwuma Maduwuba |
+| waves.py | `spawn_wave()` | Linfeng Jiang |
 
 ## Programming Techniques
 
