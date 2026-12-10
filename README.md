@@ -157,18 +157,18 @@ The following attribution table identifies the primary author of each individual
 | test_game.py | `test_blocked_path()` | Chukwuma Maduwuba |
 | waves.py | `spawn_wave()` | Linfeng Jiang |
 
-## Programming Techniques 
+## Programming Techniques (Guideline 7D)
 
-The following table identifies the programming techniques each project member claims for individual credit. Each member claims two distinct techniques, with no overlapping claims.
+The following table identifies the programming techniques Chukwuma Maduwuba claims for individual credit.
 
 | Programming Technique | Primary Author | Function or Method | Description |
 |---|---|---|---|
-| Comprehensions | Chukwuma Maduwuba | `Battlefield.movement_grid()` | Uses a list comprehension to copy battlefield rows and prevent unintended modifications to the original grid. |
-| Sequence unpacking | Chukwuma Maduwuba | `find_best_move()` | Unpacks direction tuples into row and column offsets during breadth-first search. |
-| Optional parameters | Linfeng Jiang | `Enemy.__init__()` | Uses a default attack range while allowing customized enemy attack ranges. |
-| Magic methods other than `__init__()` | Linfeng Jiang | `Enemy.__str__()` | Provides a readable string representation of an enemy's name, health, and position. |
+| Comprehensions | Chukwuma Maduwuba | Battlefield.movement_grid() | Uses a list comprehension to copy battlefield rows without modifying the original grid. |
+| Sequence unpacking | Chukwuma Maduwuba | find_best_move() | Unpacks direction tuples into row and column offsets during BFS pathfinding. |
 
 Additional programming concepts used throughout the project include object-oriented programming, dictionaries, sets, tuples, conditional statements, iteration, exception handling, automated testing, and modular programming.
+
+Linfeng Jiang, a member of the instructional team, assisted with the implementation of enemy behavior, enemy movement, and wave generation. As an assigned instructional team partner, he is not claiming individual credit for programming techniques.
 
 ## Testing
 
