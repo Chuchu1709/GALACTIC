@@ -157,23 +157,18 @@ The following attribution table identifies the primary author of each individual
 | test_game.py | `test_blocked_path()` | Chukwuma Maduwuba |
 | waves.py | `spawn_wave()` | Linfeng Jiang |
 
-## Programming Techniques
+## Programming Techniques 
 
-| Programming Technique | Application | Group Member |
-|---|---|---|
-| Object-oriented programming | Soldier and Battlefield classes | Chukwuma Maduwuba |
-| Object-oriented programming | Enemy class | Linfeng Jiang |
-| Dictionaries | Movement directions and BFS path reconstruction | Chukwuma Maduwuba |
-| Sets | Tracking visited positions during BFS | Chukwuma Maduwuba |
-| Tuples | Representing battlefield coordinates | Both members |
-| List comprehensions | Filtering living characters and copying battlefield rows | Chukwuma Maduwuba |
-| Magic methods | __init__() and __str__() | Both members |
-| Exception handling | Validating player input | Chukwuma Maduwuba |
-| Automated testing | Testing movement, combat, healing, and pathfinding | Chukwuma Maduwuba |
-| Modules and imports | Organizing the game into separate Python modules | Both members |
-| Randomization | Generating enemy spawn positions | Linfeng Jiang |
-| Conditional logic and iteration | Enemy decisions, wave generation, and game management | Both members |
-| Collaborative programming | Git and GitHub | Both members |
+The following table identifies the programming techniques each project member claims for individual credit. Each member claims two distinct techniques, with no overlapping claims.
+
+| Programming Technique | Primary Author | Function or Method | Description |
+|---|---|---|---|
+| Comprehensions | Chukwuma Maduwuba | `Battlefield.movement_grid()` | Uses a list comprehension to copy battlefield rows and prevent unintended modifications to the original grid. |
+| Sequence unpacking | Chukwuma Maduwuba | `find_best_move()` | Unpacks direction tuples into row and column offsets during breadth-first search. |
+| Optional parameters | Linfeng Jiang | `Enemy.__init__()` | Uses a default attack range while allowing customized enemy attack ranges. |
+| Magic methods other than `__init__()` | Linfeng Jiang | `Enemy.__str__()` | Provides a readable string representation of an enemy's name, health, and position. |
+
+Additional programming concepts used throughout the project include object-oriented programming, dictionaries, sets, tuples, conditional statements, iteration, exception handling, automated testing, and modular programming.
 
 ## Testing
 
